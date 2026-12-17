@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
-import { env } from "process";
+
+const replitDomain = process.env.REPLIT_DOMAINS?.split(",")[0];
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: [env.REPLIT_DOMAINS.split(",")[0]],
+  allowedDevOrigins: replitDomain ? [replitDomain] : [],
 };
 
-module.exports = nextConfig;
+export default nextConfig;

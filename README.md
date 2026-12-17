@@ -1,24 +1,29 @@
-Welcome to the NextJS base template bootstrapped using the `create-next-app`. This template supports TypeScript, but you can use normal JavaScript as well.
+# muiezarif.com
 
-## Getting Started
+Personal site for Muiez Arif: MVPs for founders and fractional CTO work.
 
-Hit the run button to start the development server.
+Built with Next.js (Pages Router), TypeScript and CSS Modules.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Run locally
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on `/api/hello`. This endpoint can be edited in `pages/api/hello.ts`.
+```bash
+npm install
+cp .env.example .env.local   # add your Resend key
+npm run dev                  # http://localhost:3000
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## Where things live
 
-## Learn More
+- `lib/site.ts` – contact details, booking link, social links
+- `data/projects.ts` – every project and case study (home, portfolio and /work pages)
+- `pages/api/contact.ts` – contact form, sends email through Resend
+- `pages/api/cv.ts` – generates the PDF CV
+- `public/sitemap.xml` – add a line when you publish a new case study
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-## Productionizing your Next App
-
-To make your next App run smoothly in production make sure to deploy your project with [Repl Deployments](https://docs.replit.com/hosting/deployments/about-deployments)!
-
-You can also produce a production build by running `npm run build` and [changing the run command](https://docs.replit.com/programming-ide/configuring-repl#run) to `npm run start`.
+| Name | What it's for |
+|---|---|
+| `RESEND_API_KEY` | Sends contact-form emails |
+| `CONTACT_TO_EMAIL` | Where enquiries are delivered |
+| `CONTACT_FROM_EMAIL` | Optional sender, once your domain is verified in Resend |

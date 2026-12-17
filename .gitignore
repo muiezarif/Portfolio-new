@@ -128,3 +128,9 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+# Replit / tooling state (not part of the site)
+.local/
+.config/
+cache/
+attached_assets/
+.breakpoints

@@ -23,7 +23,7 @@ Preferred communication style: Simple, everyday language.
 - Custom fonts loaded via Google Fonts (Orbitron, Exo 2)
 - Font Awesome icons loaded via CDN in `_document.tsx`
 
-**3D Graphics**: Three.js
+**3D Graphics**: removed in the 2026 redesign (was Three.js)
 - Animated geometric shapes as background decoration
 - Canvas-based rendering with transparency
 - Dynamic loading to avoid SSR issues (`import('three')`)
