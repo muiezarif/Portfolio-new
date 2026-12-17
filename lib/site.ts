@@ -8,10 +8,10 @@ export const SITE = {
   whatsappDisplay: "+92 337 6101223",
   // Paste your free Cal.com or Calendly link here, e.g. "https://cal.com/muiezarif/30min".
   // While it's empty, "Book a call" buttons scroll to the contact form instead.
-  bookingUrl: "",
+  bookingUrl: "https://cal.com/muiez-arif/30min",
   // Social profiles. Empty ones are hidden.
-  linkedin: "",
-  x: "",
+  linkedin: "https://www.linkedin.com/in/muiez-arif/",
+  x: "https://x.com/ArifMuiez",
   github: "https://github.com/muiezarif",
 };
 
