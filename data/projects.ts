@@ -131,7 +131,7 @@ export const projects: Project[] = [
       timeline: "",
       challenge:
         "Shops use two kinds of barcode scanner: the phone camera, and cheap hardware scanners that pretend to be a keyboard and type the barcode in. A keyboard scanner sends keystrokes to whatever field has focus, which breaks a till screen. I wrote a small native Android module in Kotlin that catches the scanner's key events, assembles them into a barcode and passes it to the app as one scan event. The till then treats a hardware scan and a camera scan the same way, so staff can use whichever device the shop has.",
-      status: "",
+      status: "Launched. The client later closed the product.",
     },
   },
   {
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     title: "Journaly",
     type: "AI Mobile App",
     tech: "React Native, Supabase, Google Gemini, Notifee, AdMob",
-    summary: "My own AI journaling and mood-tracking app, published on Google Play.",
+    summary: "My own AI journaling and mood-tracking app, which I took from idea to Google Play on my own.",
     details: "An AI-powered journaling and mood-tracking app that I designed, built and published myself.",
     featured: true,
     caseStudy: {
@@ -160,7 +160,7 @@ export const projects: Project[] = [
       timeline: "",
       challenge:
         "A language model returns free text, but the app needs data it can display: lists of emotions, triggers and suggestions. Each prompt asks Gemini for a fixed JSON structure, and the app pulls the JSON out of the response before using it, so one stray sentence from the model can't break the insights screen. If the analysis fails, the entry is still saved and the app carries on without insights.",
-      status: "Live on Google Play.",
+      status: "Published on Google Play in April 2025. It is no longer listed.",
     },
   },
   {
@@ -190,7 +190,7 @@ export const projects: Project[] = [
       timeline: "",
       challenge:
         "Sharing one Twilio account across every customer would mix up their numbers, messages and costs, and one customer's spam complaints could get everyone blocked. Instead, each customer gets their own Twilio sub-account, created when they sign up. Buying a number starts a Stripe subscription for that number first, then buys it inside the customer's sub-account and connects it to the reply webhook; if the purchase fails, the failure is recorded for the admin to follow up. Campaigns stream the uploaded CSV, send each message from the customer's own sub-account, and deduct sent messages from their SMS balance.",
-      status: "",
+      status: "Launched. The client later closed the product.",
     },
   },
   {
