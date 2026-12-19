@@ -73,7 +73,7 @@ export const experience: Job[] = [
     description: "Working with international clients to build web platforms, mobile apps and SaaS products.",
     points: [
       "Built a sports booking SaaS for multiple venues for a Saudi client",
-      "Built a hospital management system for a Saudi client",
+      "Built a clinic booking platform for a Saudi client, with patient, clinic, doctor and admin apps",
       "Built a retail management mobile app for a UK-based client, with AI integration and a receipt-detection algorithm",
       "Worked on a property sales and rental distribution platform for a Saudi client",
       "Built the Saudia Lawyers Conference website for a Saudi client",

@@ -42,27 +42,65 @@ export const projects: Project[] = [
     caseStudy: {},
   },
   {
-    slug: "courtena",
-    title: "Courtena",
+    slug: "padel-booking",
+    title: "Padel Court Booking Marketplace",
     type: "Booking Platform",
-    tech: "React.js, React Native",
+    tech: "Node.js, Express, MongoDB, React, React Native, Moyasar payments, Twilio, DigitalOcean Spaces",
     summary:
-      "A two-sided booking platform for padel venues: a mobile app for players and a web portal for venue owners.",
-    details: "Online padel venue booking system with mobile app for customers and web portal for venue owners.",
+      "A padel court booking marketplace: players book and pay in the app, venues manage courts and pricing, and the platform handles payouts.",
+    details: "Padel court booking marketplace with a mobile app for players and web dashboards for venue owners and admins.",
     featured: true,
     caseStudy: {
-      client: "A sports-venue business in Saudi Arabia",
+      client: "A padel court booking startup in Saudi Arabia",
       problem:
-        "Players needed a quick way to find an open court and book it, and venue owners needed one place to manage their courts and bookings across several venues.",
+        "Padel was growing fast in Saudi Arabia, but booking a court still meant calling the venue or messaging on WhatsApp. The founders wanted one marketplace where players find a court, pick a slot and pay on the spot, and where venue owners can run their courts without spreadsheets. They also needed a way to earn from it: a commission on bookings and a subscription for venues.",
       built: [
-        "A React Native mobile app for players to find venues and book courts",
-        "A React web portal for venue owners to manage courts, availability and bookings",
-        "A SaaS setup, so several venues run on the same platform",
+        "A REST API (Node.js, Express, MongoDB) serving three apps: a player mobile app, a venue-owner dashboard and an admin dashboard",
+        "Online payments with Moyasar: card payments, saved cards and Apple Pay, plus cancellation (void) and refund flows",
+        "A PDF invoice generated for every booking and stored in DigitalOcean Spaces",
+        "Venue tools: courts, pricing, manual bookings for walk-ins and phone calls, and blocked time slots",
+        "A settlement ledger that tracks what the platform owes each venue, per-venue commission rates and admin payouts",
+        "Venue subscriptions with a scheduled job that checks payment dates and switches access on or off",
+        "An approval workflow so new venues, new courts and edits to live listings go live only after an admin signs off",
+        "Phone number verification for players by SMS code (Twilio)",
+        "The venue-owner and admin dashboards in React",
       ],
-      role: "",
+      role:
+        "Lead developer. I built the backend, the React Native player app, and the venue-owner and admin dashboards.",
       timeline: "",
-      challenge: "",
-      status: "",
+      challenge:
+        "Money moved in two directions. A player pays the platform, and the platform later pays the venue minus its commission. Every successful payment creates the booking, generates and stores its invoice, and adds the amount to that venue's settlement balance, so the admin always knows what is owed to whom. Cancellations go through the payment provider as a void, or as a refund once the payment has settled, so the booking status and the money never disagree. The second hard part was editing live listings. When a venue edits its details, the changes are held in a separate review record and applied only after an admin approves them, so players never see unapproved information.",
+      status: "Delivered to the client. The client didn't take it to market.",
+    },
+  },
+  {
+    slug: "clinic-booking",
+    title: "Clinic Booking Platform",
+    type: "Healthcare Booking Platform",
+    tech: "Node.js, Express, MongoDB, Next.js, React, Twilio",
+    summary:
+      "A clinic appointment platform: patients find clinics and doctors and book online, while clinics and doctors run their schedules from their own dashboards.",
+    caseStudy: {
+      client: "A healthcare startup in Saudi Arabia",
+      problem:
+        "Patients in Saudi Arabia usually book a clinic visit by phone, and clinics keep appointments in paper books or spreadsheets. The founders wanted one platform where patients can find a clinic or doctor, see their services and book a visit, and where clinics and doctors manage appointments and patients online.",
+      built: [
+        "A REST API (Node.js, Express, MongoDB) serving five apps with four separate logins: patients, clinics, doctors and admins",
+        "A patient website in Next.js to browse clinics, doctors and services, read profiles and book an appointment",
+        "A clinic dashboard to manage the clinic profile, its doctors, its patients and appointments",
+        "A doctor dashboard with appointments, patients, reports and settlements",
+        "An admin dashboard to manage clinics, doctors, patients and services, review approval requests and see reports",
+        "Weekly availability for each doctor (open days and hours), shown on their profile so patients know when to book",
+        "Search and paging on the doctor, patient and clinic lists in every dashboard",
+        "Online bookings and appointments entered by clinic staff in one schedule, with patients matched by mobile number so their history stays in one record",
+        "Phone number verification by SMS code (Twilio) and email-based password reset",
+      ],
+      role:
+        "Lead developer. I designed and built the backend on my own and wrote most of the four frontends, working with one other developer.",
+      timeline: "",
+      challenge:
+        "The same patient can arrive two ways: they book online, or they call and the clinic adds the appointment by hand. If each route created its own record, a clinic would end up with duplicate patients and a split history. Every appointment, from either route, looks up the patient by mobile number first and creates a new record only for a new number, so each clinic and doctor sees one patient with one history. Keeping five apps with four kinds of users on a single API was the other main design job: each role has its own login, its own set of endpoints and its own dashboard, built around what that person does every day.",
+      status: "Delivered to the client. The client didn't take it to market.",
     },
   },
   {
@@ -151,15 +189,6 @@ export const projects: Project[] = [
     tech: "Next.js, Node.js",
     summary: "Cloud laundry service platform for online pickup and delivery booking.",
     details: "Cloud laundry service platform for online laundry pickup and delivery booking.",
-  },
-  {
-    slug: "hospital-management",
-    title: "Hospital Management System",
-    type: "Business System",
-    tech: "MERN Stack",
-    summary: "Internal hospital management platform for a Saudi client.",
-    details:
-      "Built a hospital management system for internal workflows including patient records, admin operations and staff processes.",
   },
   {
     slug: "property-platform",
