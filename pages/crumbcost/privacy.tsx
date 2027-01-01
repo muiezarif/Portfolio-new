@@ -21,7 +21,7 @@ const CrumbCostPrivacy = () => (
           CrumbCost keeps your recipes and prices on your phone. It has no account, no ads and no tracking, and it
           doesn&apos;t send your data to me.
         </p>
-        <p>Last updated December 28, 2026. This policy covers the CrumbCost app for Android, made by {SITE.name}.</p>
+        <p>Last updated January 1, 2027. This policy covers the CrumbCost app for Android, made by {SITE.name}.</p>
 
         <section>
           <h2>What the app stores</h2>
@@ -49,6 +49,15 @@ const CrumbCostPrivacy = () => (
               learns whether your Google account owns the purchase. It never sees your card details.
             </li>
           </ul>
+        </section>
+
+        <section>
+          <h2>Age range</h2>
+          <p>
+            Some laws, such as California&apos;s, require apps to ask for the user&apos;s age range. Where one applies, the
+            app asks Google Play for a range such as &ldquo;18 or over&rdquo;, never a birth date. The app
+            doesn&apos;t save the answer or send it to anyone, and uses it for nothing else.
+          </p>
         </section>
 
         <section>
